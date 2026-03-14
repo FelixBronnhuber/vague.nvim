@@ -46,6 +46,7 @@
 ---@field transparent? boolean
 ---@field bold? boolean
 ---@field italic? boolean
+---@field style? string  -- Add this line
 ---@field colors? VagueColorscheme.colors
 ---@field on_highlights? fun(highlights: table<string, vim.api.keyset.highlight>, colors: VagueColorscheme.InternalConfig.colors)
 

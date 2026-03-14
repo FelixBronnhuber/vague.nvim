@@ -4,6 +4,10 @@ local M = {}
 ---@param user_opts? VagueColorscheme.Config
 M.setup = function(user_opts)
   if user_opts then internal_conf.set(user_opts) end
+  -- If the colorscheme is already active, reload it to apply changes
+  if vim.g.colors_name == "vague" then
+    M._colorscheme()
+  end
 end
 
 -- SHOULD BE CALLED AFTER SETUP (unless using default colors)
@@ -22,6 +26,7 @@ M._colorscheme = function()
   if vim.fn.has("syntax_on") then vim.cmd("syntax reset") end
   vim.g.colors_name = "vague"
 
+  internal_conf.set()
   require("vague.highlights").set_highlights()
   require("vague.terminal").set_highlights()
 end

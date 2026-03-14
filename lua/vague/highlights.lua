@@ -1,10 +1,11 @@
-local curr_internal_conf = require("vague.config.internal").current
 local groups = require("vague.groups")
 local M = {}
 
 M.set_highlights = function()
+  local curr_internal_conf = require("vague.config.internal").current
+
   local highlights = {}
-  for _, group in pairs(groups) do
+  for _, group in pairs(groups.get()) do
     for hl, settings in pairs(group) do
       highlights[hl] = settings
     end
